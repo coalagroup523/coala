@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>코알라중공업</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1em;
+            opacity: 0.8;
+            letter-spacing: 2px;
+        }
+
+        .content {
+            padding: 50px;
+            min-height: 400px;
+        }
+
+        .home-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 20px 50px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .back-btn {
+            background: #95a5a6;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1em;
+            margin-bottom: 30px;
+        }
+
+        .back-btn:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        .purchase-section {
+            display: none;
+        }
+
+        .purchase-section.active {
+            display: block;
+        }
+
+        .step {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            margin-bottom: 40px;
+        }
+
+        .step.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            font-weight: 300;
+        }
+
+        .option-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .option-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .option-card .price {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-option:hover {
+            border-color: #667eea;
+        }
+
+        .checkbox-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .checkbox-option label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+
+        .order-complete {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .order-complete h2 {
+            color: #27ae60;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .order-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            font-size: 2.5em;
+            font-weight: 600;
+            letter-spacing: 5px;
+            margin: 30px 0;
+        }
+
+        .total-price {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+
+        .company-info {
+            display: none;
+            text-align: center;
+            font-size: 3em;
+            color: #2c3e50;
+            padding: 100px 0;
+            letter-spacing: 10px;
+        }
+
+        .company-info.active {
+            display: block;
+        }
+
+        .hide {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>KOALA</h1>
+            <div class="subtitle">HEAVY INDUSTRIES</div>
+        </div>
+
+        <div class="content">
+            <!-- 홈 화면 -->
+            <div id="home" class="home-section">
+                <div class="home-buttons">
+                    <button class="btn btn-primary" onclick="showPurchase()">차량 구매하기</button>
+                    <button class="btn btn-secondary" onclick="showCompany()">회사소개</button>
+                </div>
+            </div>
+
+            <!-- 차량 구매 섹션 -->
+            <div id="purchase" class="purchase-section">
+                <button class="btn back-btn" onclick="showHome()">← 홈으로</button>
+                
+                <div id="step1" class="step">
+                    <h2>Chilla NQ26 트림 선택</h2>
+                    <div class="option-card" onclick="selectTrim('trendy', 1200000)">
+                        <h3>트랜디</h3>
+                        <p>기본 사양의 실용적인 모델</p>
+                        <div class="price">1,200,000원</div>
+                    </div>
+                    <div class="option-card" onclick="selectTrim('prestige', 1500000)">
+                        <h3>프레스티지</h3>
+                        <p>프리미엄 사양의 고급 모델</p>
+                        <div class="price">1,500,000원</div>
+                    </div>
+                </div>
+
+                <div id="step2" class="step">
+                    <h2>옵션 선택</h2>
+                    <div class="checkbox-option" onclick="toggleOption()">
+                        <input type="checkbox" id="aircon">
+                        <label for="aircon">에어컨 옵션 (+50,000원)</label>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 30px;" onclick="showStep3()">다음</button>
+                </div>
+
+                <div id="step3" class="step">
+                    <h2>주문 확인</h2>
+                    <div style="background: #f8f9fa; padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+                        <p style="font-size: 1.2em; margin-bottom: 15px;"><strong>선택한 트림:</strong> <span id="selectedTrim"></span></p>
+                        <p style="font-size: 1.2em; margin-bottom: 15px;"><strong>선택한 옵션:</strong> <span id="selectedOption"></span></p>
+                        <p style="font-size: 1.5em; color: #667eea; font-weight: 600;"><strong>총 금액:</strong> <span id="totalAmount"></span>원</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeOrder()">완성</button>
+                </div>
+
+                <div id="orderComplete" class="step order-complete">
+                    <h2>✓ 주문이 완료되었습니다!</h2>
+                    <div class="order-number" id="orderNumber"></div>
+                    <div class="total-price">총 결제금액: <span id="finalAmount"></span>원</div>
+                    <button class="btn btn-primary" style="margin-top: 30px;" onclick="resetOrder()">새로운 주문</button>
+                </div>
+            </div>
+
+            <!-- 회사소개 섹션 -->
+            <div id="company" class="company-info">
+                <button class="btn back-btn" onclick="showHome()" style="position: absolute; top: 20px; left: 20px;">← 홈으로</button>
+                코알라중공업은 차량, 항공기를 제조하는 첨단 기술 회사입니다.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedTrimCode = '';
+        let selectedTrimName = '';
+        let basePrice = 0;
+        let hasAircon = false;
+
+        function showHome() {
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('purchase').classList.remove('active');
+            document.getElementById('company').classList.remove('active');
+            resetOrder();
+        }
+
+        function showPurchase() {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('purchase').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('step1').classList.add('show');
+            }, 100);
+        }
+
+        function showCompany() {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('company').classList.add('active');
+        }
+
+        function selectTrim(trim, price) {
+            selectedTrimCode = trim === 'trendy' ? '1' : '2';
+            selectedTrimName = trim === 'trendy' ? '트랜디' : '프레스티지';
+            basePrice = price;
+
+            document.querySelectorAll('#step1 .option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            setTimeout(() => {
+                document.getElementById('step2').classList.add('show');
+                document.getElementById('step2').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 300);
+        }
+
+        function toggleOption() {
+            const checkbox = document.getElementById('aircon');
+            checkbox.checked = !checkbox.checked;
+            hasAircon = checkbox.checked;
+            
+            const optionCard = document.querySelector('.checkbox-option');
+            if (hasAircon) {
+                optionCard.classList.add('selected');
+            } else {
+                optionCard.classList.remove('selected');
+            }
+        }
+
+        function showStep3() {
+            if (!selectedTrimCode) {
+                alert('트림을 먼저 선택해주세요.');
+                return;
+            }
+
+            const totalPrice = basePrice + (hasAircon ? 50000 : 0);
+            
+            document.getElementById('selectedTrim').textContent = selectedTrimName;
+            document.getElementById('selectedOption').textContent = hasAircon ? '에어컨 옵션' : '없음';
+            document.getElementById('totalAmount').textContent = totalPrice.toLocaleString();
+
+            setTimeout(() => {
+                document.getElementById('step3').classList.add('show');
+                document.getElementById('step3').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 300);
+        }
+
+        function completeOrder() {
+            const optionCode = hasAircon ? 'Y' : 'N';
+            const orderNumber = selectedTrimCode + optionCode + '0';
+            const totalPrice = basePrice + (hasAircon ? 50000 : 0);
+
+            document.getElementById('orderNumber').textContent = orderNumber;
+            document.getElementById('finalAmount').textContent = totalPrice.toLocaleString();
+
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'none';
+
+            setTimeout(() => {
+                document.getElementById('orderComplete').classList.add('show');
+                document.getElementById('orderComplete').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        function resetOrder() {
+            selectedTrimCode = '';
+            selectedTrimName = '';
+            basePrice = 0;
+            hasAircon = false;
+            document.getElementById('aircon').checked = false;
+
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('show');
+                step.style.display = '';
+            });
+
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            document.querySelector('.checkbox-option').classList.remove('selected');
+
+            document.getElementById('orderComplete').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
